@@ -45,9 +45,22 @@ RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
     && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
     && a2enmod rewrite headers
 
-COPY docker-entrypoint.sh /usr/local/bin/render-entrypoint
-RUN chmod +x /usr/local/bin/render-entrypoint
+COPY docker-entrypoint.sh /usr/local/bin/container-entrypoint
+RUN chmod +x /usr/local/bin/container-entrypoint
 
-EXPOSE 10000
-ENTRYPOINT ["/usr/local/bin/render-entrypoint"]
+EXPOSE 80
+ENTRYPOINT ["/usr/local/bin/container-entrypoint"]
 CMD ["apache2-foreground"]
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    APP_LOCALE=id \
+    APP_URL=https://frontend-three-taupe-35.vercel.app \
+    DB_CONNECTION=pgsql \
+    DB_SSLMODE=require \
+    CORS_ALLOWED_ORIGINS=https://frontend-three-taupe-35.vercel.app \
+    SESSION_DRIVER=array \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=info

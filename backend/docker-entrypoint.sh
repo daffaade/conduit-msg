@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-port="${PORT:-10000}"
+port="${PORT:-80}"
 case "$port" in
     ''|*[!0-9]*)
         echo "PORT must be a numeric TCP port." >&2

@@ -7,20 +7,19 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## Deploying the API on Render
+## Deploying the API on Vercel
 
-The root `render.yaml` defines a Docker web service for this Laravel app. Push the repository to
-GitHub, then in Render choose **New → Blueprint** and connect this repository. Render will prompt
-for the secret values marked `sync: false`.
+The root `vercel.json` deploys this Laravel app and the React frontend as separate Container
+Runtime services. Set the Vercel project's Root Directory to the repository root.
 
-Generate `APP_KEY` locally from this directory with `php artisan key:generate --show`; enter the
-result in Render and do not commit it. Set `APP_URL` to the Render service's HTTPS URL, and enter
-`DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD` from the Supabase PostgreSQL connection settings.
-The configured Supabase migrations have already been applied.
+Add these environment variables to the Vercel project so they are available to the backend:
 
-After deployment, set Vercel's `VITE_API_BASE_URL` to the Render URL followed by `/api`, then
-redeploy the frontend. The Vercel production origin is already listed in the Render blueprint's
-`CORS_ALLOWED_ORIGINS`.
+- `APP_KEY`: generate locally with `php artisan key:generate --show`; do not commit it.
+- `DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD`: from Supabase's PostgreSQL connection settings.
+
+The backend image sets production defaults for `APP_ENV`, PostgreSQL SSL, logging, sessions, cache,
+queues, `APP_URL`, and `CORS_ALLOWED_ORIGINS`. `DB_PORT` defaults to `5432`, and `DB_DATABASE`
+defaults to `postgres`. The Supabase migrations have already been applied.
 
 The backup feature also requires the separate PC Backup Storage service; this API service alone
 does not provide persistent backup-file storage.
