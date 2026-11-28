@@ -1,4 +1,4 @@
-import { CheckCircle2, HardDriveDownload, Loader2, X, XCircle } from 'lucide-react'
+import { CheckCircle2, Download, HardDriveDownload, Loader2, X, XCircle } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { formatCloudFullTimestamp } from '../../utils/cloudTime'
 
@@ -8,8 +8,10 @@ export function BackupModal({
   logs,
   isLoadingLogs,
   isTriggering,
+  downloadingFileName,
   feedback,
   onTriggerBackup,
+  onDownloadBackup,
 }) {
   const dialogRef = useRef(null)
 
@@ -138,6 +140,9 @@ export function BackupModal({
         <h2 className="mb-2.5 text-xs font-semibold text-[var(--color-text-secondary)]">
           Riwayat Permintaan Backup Anda
         </h2>
+        <p className="mb-2.5 text-xs text-[var(--color-text-muted)]">
+          Ikon unduh pada backup berhasil mengunduh Excel yang hanya berisi data akun Anda.
+        </p>
 
         <div className="max-h-[260px] space-y-2 overflow-y-auto pr-0.5">
           {isLoadingLogs && logs.length === 0 ? (
@@ -170,20 +175,38 @@ export function BackupModal({
                       {formatCloudFullTimestamp(log.backed_up_at)} Cloud
                     </div>
                   </div>
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-xs font-semibold ${
-                      isSuccess
-                        ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
-                        : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
-                    }`}
-                  >
-                    {isSuccess ? (
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {isSuccess && (
+                      <button
+                        type="button"
+                        onClick={() => onDownloadBackup(log.file_name)}
+                        disabled={Boolean(downloadingFileName)}
+                        aria-label={`Unduh data pribadi dari ${log.file_name}`}
+                        title="Unduh data pribadi sebagai Excel"
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--color-border)] bg-white text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {downloadingFileName === log.file_name ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Download className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
                     )}
-                    <span>{isSuccess ? 'SUCCESS' : 'FAILED'}</span>
-                  </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-xs font-semibold ${
+                        isSuccess
+                          ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                          : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
+                      }`}
+                    >
+                      {isSuccess ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>{isSuccess ? 'SUCCESS' : 'FAILED'}</span>
+                    </span>
+                  </div>
                 </div>
               )
             })

@@ -20,9 +20,11 @@ export function ChatPage({ user, initialCloudTime, onLogout }) {
     logs,
     isLoadingLogs,
     isTriggering,
+    downloadingFileName,
     feedback,
     loadLogs,
     triggerBackup,
+    downloadBackup,
     clearFeedback,
   } = useBackup()
 
@@ -118,8 +120,10 @@ export function ChatPage({ user, initialCloudTime, onLogout }) {
         logs={logs}
         isLoadingLogs={isLoadingLogs}
         isTriggering={isTriggering}
+        downloadingFileName={downloadingFileName}
         feedback={feedback}
         onTriggerBackup={triggerBackup}
+        onDownloadBackup={downloadBackup}
       />
     </div>
   )

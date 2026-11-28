@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { fetchBackupLogsApi, requestBackupApi } from '../api/backupApi'
+import { downloadBackupApi, fetchBackupLogsApi, requestBackupApi } from '../api/backupApi'
 import { extractApiError } from '../api/client'
 import { sortByCloudTimestamp } from '../utils/cloudTime'
 
@@ -7,6 +7,7 @@ export function useBackup() {
   const [logs, setLogs] = useState([])
   const [isLoadingLogs, setIsLoadingLogs] = useState(false)
   const [isTriggering, setIsTriggering] = useState(false)
+  const [downloadingFileName, setDownloadingFileName] = useState('')
   const [feedback, setFeedback] = useState(null)
 
   const loadLogs = useCallback(async () => {
@@ -53,15 +54,36 @@ export function useBackup() {
     }
   }, [loadLogs])
 
+  const downloadBackup = useCallback(async (fileName) => {
+    setDownloadingFileName(fileName)
+    setFeedback(null)
+    try {
+      await downloadBackupApi(fileName)
+      setFeedback({
+        type: 'success',
+        text: 'File Excel berisi data akun Anda berhasil diunduh.',
+      })
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: extractApiError(err, 'Gagal mengunduh file backup.'),
+      })
+    } finally {
+      setDownloadingFileName('')
+    }
+  }, [])
+
   const clearFeedback = useCallback(() => setFeedback(null), [])
 
   return {
     logs,
     isLoadingLogs,
     isTriggering,
+    downloadingFileName,
     feedback,
     loadLogs,
     triggerBackup,
+    downloadBackup,
     clearFeedback,
   }
 }
