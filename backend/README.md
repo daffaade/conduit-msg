@@ -7,6 +7,24 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Deploying the API on Render
+
+The root `render.yaml` defines a Docker web service for this Laravel app. Push the repository to
+GitHub, then in Render choose **New → Blueprint** and connect this repository. Render will prompt
+for the secret values marked `sync: false`.
+
+Generate `APP_KEY` locally from this directory with `php artisan key:generate --show`; enter the
+result in Render and do not commit it. Set `APP_URL` to the Render service's HTTPS URL, and enter
+`DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD` from the Supabase PostgreSQL connection settings.
+The configured Supabase migrations have already been applied.
+
+After deployment, set Vercel's `VITE_API_BASE_URL` to the Render URL followed by `/api`, then
+redeploy the frontend. The Vercel production origin is already listed in the Render blueprint's
+`CORS_ALLOWED_ORIGINS`.
+
+The backup feature also requires the separate PC Backup Storage service; this API service alone
+does not provide persistent backup-file storage.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

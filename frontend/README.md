@@ -1,5 +1,14 @@
 # React + Vite
 
+## Deploying on Vercel
+
+Create a Vercel project for this repository and set its **Root Directory** to `frontend`.
+Vercel can then use the Vite defaults: `npm run build` and `dist`.
+
+Set the `VITE_API_BASE_URL` environment variable in the Vercel project to the deployed
+Laravel API URL, including `/api` (for example, `https://api.example.com/api`). The Laravel
+server must allow the deployed Vercel site origin in `CORS_ALLOWED_ORIGINS`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
