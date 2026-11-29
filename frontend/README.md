@@ -2,12 +2,14 @@
 
 ## Deploying on Vercel
 
-Create a Vercel project for this repository and set its **Root Directory** to `frontend`.
-Vercel can then use the Vite defaults: `npm run build` and `dist`.
+This repository deploys the React frontend and Laravel API as Vercel Container Runtime services.
+Set the Vercel project's **Root Directory** to the repository root; the root `vercel.json` routes
+`/api/*` to Laravel and all other paths to the frontend.
 
-Set the `VITE_API_BASE_URL` environment variable in the Vercel project to the deployed
-Laravel API URL, including `/api` (for example, `https://api.example.com/api`). The Laravel
-server must allow the deployed Vercel site origin in `CORS_ALLOWED_ORIGINS`.
+The frontend container builds with `VITE_API_BASE_URL=/api`, so both services use the same origin.
+Set the Laravel `APP_KEY` and Supabase PostgreSQL connection variables in the Vercel project's
+Environment Variables. The Container Runtime and Services features are currently in Beta and have
+Hobby usage limits.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
